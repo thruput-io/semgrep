@@ -1,11 +1,24 @@
 rules:
   - id: no-suppressed-exit-status
-    message: "Do not discard a command's non-zero exit status with '|| true', '|| :', or an equivalent."
+    message: "Do not discard or suppress a command's non-zero exit status in an '||' fallback. Let failing commands abort or return a non-zero status."
     severity: ERROR
     languages:
       - bash
-    patterns:
-      - pattern-regex: '\|\|\s*(true|:)\s*(#.*)?$'
+    pattern-either:
+      - pattern: $CMD ... || true
+      - pattern: "$CMD ... || :"
+      - pattern: $CMD ... || return 0
+      - pattern: $CMD ... || exit 0
+      - pattern: |
+          $CMD ... || {
+            ...
+            return 0
+          }
+      - pattern: |
+          $CMD ... || {
+            ...
+            exit 0
+          }
     metadata:
       category: behavior-and-failure-handling
       technology:
