@@ -14,6 +14,12 @@ rules:
               {
                   ...
               }
+          - pattern: |
+              [$ATTR]
+              public $RET $TEST(...) => $EXPR;
+          - pattern: |
+              [$ATTR]
+              public async $RET $TEST(...) => $EXPR;
       - metavariable-regex:
           metavariable: $ATTR
           regex: '^(Fact|Theory|Test|TestMethod|FactAttribute|TheoryAttribute|TestAttribute).*$'
@@ -337,9 +343,978 @@ rules:
               Assert.ThrowsAsync<$TYPE>(...);
               ...
           }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.Verify(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.Verify(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.VerifyAll(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.VerifyAll(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.VerifyNoOtherCalls(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.VerifyNoOtherCalls(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.VerifyGet(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.VerifyGet(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.VerifySet(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.VerifySet(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              Mock.Verify(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              Mock.Verify(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              Mock.VerifyAll(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              Mock.VerifyAll(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeGreaterThan(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeGreaterThan(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeGreaterThanOrEqualTo(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeGreaterThanOrEqualTo(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeLessThan(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeLessThan(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeLessThanOrEqualTo(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeLessThanOrEqualTo(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeInRange(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeInRange(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotBeInRange(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotBeInRange(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeSameAs(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeSameAs(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotBeSameAs(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotBeSameAs(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeOneOf(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeOneOf(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotBeOneOf(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotBeOneOf(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeEquivalentTo(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeEquivalentTo(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBePositive(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBePositive(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeNegative(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeNegative(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotBeOfType(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotBeOfType(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotBeOfType<$TYPE>(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotBeOfType<$TYPE>(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeAssignableTo(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeAssignableTo(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeAssignableTo<$TYPE>(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeAssignableTo<$TYPE>(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotBeAssignableTo(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotBeAssignableTo(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotBeAssignableTo<$TYPE>(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotBeAssignableTo<$TYPE>(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldStartWith(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldStartWith(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotStartWith(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotStartWith(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldEndWith(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldEndWith(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotEndWith(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotEndWith(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldMatch(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldMatch(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotMatch(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotMatch(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeNullOrEmpty(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeNullOrEmpty(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotBeNullOrEmpty(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotBeNullOrEmpty(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeNullOrWhiteSpace(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeNullOrWhiteSpace(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotBeNullOrWhiteSpace(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotBeNullOrWhiteSpace(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldContainKey(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldContainKey(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotContainKey(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotContainKey(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldContainKeyAndValue(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldContainKeyAndValue(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotContainKeyAndValue(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotContainKeyAndValue(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldContainValue(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldContainValue(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotContainValue(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotContainValue(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldAllBe(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldAllBe(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeSubsetOf(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeSubsetOf(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotBeSubsetOf(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotBeSubsetOf(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldHaveSingleItem(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldHaveSingleItem(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeUnique(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldBeUnique(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldThrowAsync(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldThrowAsync(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldThrowAsync<$TYPE>(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldThrowAsync<$TYPE>(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotThrow(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotThrow(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotThrowAsync(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldNotThrowAsync(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldCompleteIn(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldCompleteIn(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldCompleteInAsync(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldCompleteInAsync(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldSatisfyAllConditions(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldSatisfyAllConditions(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldPassAnInstanceOf(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldPassAnInstanceOf(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldPassAnInstanceOf<$TYPE>(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...)
+          {
+              ...
+              $OBJ.ShouldPassAnInstanceOf<$TYPE>(...);
+              ...
+          }
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...) => Assert.$METHOD(...);
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...) => Assert.$METHOD<$TYPE>(...);
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...) => await Assert.$METHOD(...);
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...) => await Assert.$METHOD<$TYPE>(...);
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...) => Should.$METHOD(...);
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...) => Should.$METHOD<$TYPE>(...);
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...) => await Should.$METHOD(...);
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...) => await Should.$METHOD<$TYPE>(...);
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...) => await Should.$METHOD(...);
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...) => await Should.$METHOD<$TYPE>(...);
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...) => Should.$METHOD(...);
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...) => Should.$METHOD<$TYPE>(...);
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...) => $OBJ.Should().$METHOD(...);
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...) => $OBJ.Should().$METHOD(...);
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...) => $OBJ.Verify(...);
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...) => $OBJ.Verify(...);
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...) => $OBJ.VerifyAll(...);
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...) => $OBJ.VerifyAll(...);
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...) => $OBJ.VerifyNoOtherCalls(...);
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...) => $OBJ.VerifyNoOtherCalls(...);
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...) => Mock.Verify(...);
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...) => Mock.Verify(...);
+      - pattern-not: |
+          [$ATTR]
+          public $RET $TEST(...) => Mock.VerifyAll(...);
+      - pattern-not: |
+          [$ATTR]
+          public async $RET $TEST(...) => Mock.VerifyAll(...);
+      - pattern-not-regex: '(\bShould\.[A-Z]\w*|\bAssert\.[A-Z]\w*|\bMock\.Verify|\.Should[A-Z]\w*|\.Should\(\)|\.(Verify|VerifyAll|VerifyNoOtherCalls|VerifyGet|VerifySet)\s*(\([\s\S]*?\)|;))'
     message: >-
-      Test method `$TEST` does not contain any assertions (`Assert.*`, `.Should().*`, `.Should*()`, `Should.*`).
-      Per RULES.md Section 8, tests MUST assert concrete returned values.
+      Test method `$TEST` does not contain any assertions (`Assert.*`, `.Should().*`, `.Should*()`, `Should.*`, `.Verify*()`).
+      Per RULES.md Section 8, tests MUST assert concrete returned values or mock interactions.
       Coverage-only or assertion-free tests are strictly prohibited.
     languages: [csharp]
     severity: ERROR

@@ -80,4 +80,16 @@ namespace Thruput.Semgrep.Tests
         {
         }
     }
+
+    public interface IKafkaHandler<TKey, TValue>
+    {
+        // ruleid: csharp-no-nullable-parameters
+        Task HandleAsync(TKey key, TValue? value, CancellationToken ct);
+    }
+
+    public class CustomerConsumer : IKafkaHandler<string, string>
+    {
+        // ok: csharp-no-nullable-parameters
+        public Task HandleAsync(string key, string? customerDto, CancellationToken ct) => Task.CompletedTask;
+    }
 }

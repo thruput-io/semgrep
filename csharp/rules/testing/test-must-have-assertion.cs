@@ -30,6 +30,10 @@ namespace Thruput.Semgrep.Tests
             await service.DoCalculationAsync(10);
         }
 
+        // ruleid: csharp-test-must-have-assertion
+        [Fact]
+        public void TestExpressionWithoutAssertion() => new CalculatorService().DoCalculation(10);
+
         // ok: csharp-test-must-have-assertion
         [Fact]
         public void TestWithAssertEqual()
@@ -71,6 +75,122 @@ namespace Thruput.Semgrep.Tests
             var service = new CalculatorService();
             await Should.ThrowAsync<ArgumentException>(async () => await service.DoCalculationAsync(-1));
         }
+
+        // ok: csharp-test-must-have-assertion
+        [Fact]
+        public void TestWithMockVerify()
+        {
+            var mock = new Mock<IDisposable>();
+            mock.Object.Dispose();
+            mock.Verify(x => x.Dispose(), Times.Once);
+        }
+
+        // ok: csharp-test-must-have-assertion
+        [Fact]
+        public async Task TestAsyncWithMockVerify()
+        {
+            var mock = new Mock<IDisposable>();
+            mock.Object.Dispose();
+            await Task.Yield();
+            mock.Verify(x => x.Dispose(), Times.Once);
+        }
+
+        // ok: csharp-test-must-have-assertion
+        [Fact]
+        public void TestWithMockVerifyAll()
+        {
+            var mock = new Mock<IDisposable>();
+            mock.Object.Dispose();
+            mock.VerifyAll();
+        }
+
+        // ok: csharp-test-must-have-assertion
+        [Fact]
+        public void TestWithMockVerifyNoOtherCalls()
+        {
+            var mock = new Mock<IDisposable>();
+            mock.Object.Dispose();
+            mock.VerifyNoOtherCalls();
+        }
+
+        // ok: csharp-test-must-have-assertion
+        [Fact]
+        public void TestWithMockVerifyGet()
+        {
+            var mock = new Mock<Lead>();
+            var name = mock.Object.Name;
+            mock.VerifyGet(x => x.Name);
+        }
+
+        // ok: csharp-test-must-have-assertion
+        [Fact]
+        public void TestWithMockVerifySet()
+        {
+            var mock = new Mock<Lead>();
+            mock.Object.Name = "Test";
+            mock.VerifySet(x => x.Name = "Test");
+        }
+
+        // ok: csharp-test-must-have-assertion
+        [Fact]
+        public void TestWithStaticMockVerify()
+        {
+            var mock = new Mock<IDisposable>();
+            mock.Object.Dispose();
+            Mock.Verify(mock);
+        }
+
+        // ok: csharp-test-must-have-assertion
+        [Fact]
+        public void TestWithShouldBeGreaterThan()
+        {
+            var result = 10;
+            result.ShouldBeGreaterThan(5);
+        }
+
+        // ok: csharp-test-must-have-assertion
+        [Fact]
+        public void TestWithShouldStartWith()
+        {
+            var text = "sample";
+            text.ShouldStartWith("sam");
+        }
+
+        // ok: csharp-test-must-have-assertion
+        [Fact]
+        public void TestWithShouldSatisfyAllConditions()
+        {
+            var lead = new Lead { Name = "Test" };
+            lead.ShouldSatisfyAllConditions();
+        }
+
+        // ok: csharp-test-must-have-assertion
+        [Fact]
+        public async Task TestWithShouldThrowAsyncExtension()
+        {
+            Func<Task> action = () => Task.FromException(new InvalidOperationException());
+            await action.ShouldThrowAsync<InvalidOperationException>();
+        }
+
+        // ok: csharp-test-must-have-assertion
+        [Fact]
+        public void TestExpressionWithShouldThrow() => Should.Throw<ArgumentException>(() => new CalculatorService().DoCalculation(-1));
+
+        // ok: csharp-test-must-have-assertion
+        [Fact]
+        public Task TestExpressionWithShouldThrowAsyncTask() => Should.ThrowAsync<ArgumentException>(() => new CalculatorService().DoCalculationAsync(-1));
+
+        // ok: csharp-test-must-have-assertion
+        [Fact]
+        public async Task TestExpressionWithShouldThrowAsyncAwait() => await Should.ThrowAsync<ArgumentException>(() => new CalculatorService().DoCalculationAsync(-1));
+
+        // ok: csharp-test-must-have-assertion
+        [Fact]
+        public void TestExpressionWithAssertEqual() => Assert.Equal(20, new CalculatorService().DoCalculation(10));
+
+        // ok: csharp-test-must-have-assertion
+        [Fact]
+        public void TestExpressionWithMockVerify() => new Mock<IDisposable>().Verify(x => x.Dispose());
     }
 
     public class CalculatorService
