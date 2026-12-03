@@ -7,10 +7,12 @@ rules:
           - pattern: "public $RET $METHOD(..., dynamic $PARAM, ...) { ... }"
           - pattern: "public object $METHOD(...) { ... }"
           - pattern: "public $RET $METHOD(..., object $PARAM, ...) { ... }"
-      - pattern-not: "public override bool Equals(object $OBJ) { ... }"
+      - pattern-not: "override $RET $METHOD(...) { ... }"
+      - pattern-not: "override $RET $METHOD(...) => $EXPR;"
+      - pattern-not: "override async $RET $METHOD(...) { ... }"
+      - pattern-not: "override async $RET $METHOD(...) => $EXPR;"
       - pattern-not: "public bool Equals(object $OBJ) { ... }"
-      - pattern-not: "public override int GetHashCode() { ... }"
-      - pattern-not: "public override string ToString() { ... }"
+      - pattern-not: "public bool Equals(object $OBJ) => $EXPR;"
     message: >-
       Found `dynamic` or raw `object` in signature or variable declaration.
       Per RULES.md Section 4, ban dynamic, untyped, or unstructured types (`object`, `dynamic`) in domain logic.

@@ -37,5 +37,14 @@ namespace Thruput.Semgrep.Tests
         {
             return key.Trim();
         }
+
+        // ok: csharp-ban-dynamic-and-object
+        public override string Parse(object value) => (string)value;
+
+        // ok: csharp-ban-dynamic-and-object
+        public override void SetValue(string param, object value)
+        {
+            var v = value;
+        }
     }
 }
