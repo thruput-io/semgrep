@@ -1,0 +1,72 @@
+rules:
+  - id: csharp-no-tuple-parameters
+    languages: [csharp]
+    severity: ERROR
+    message: >-
+      Parameter `$PARAM` uses a tuple type (`$TYPE`).
+      Per RULES.md Section 4 (Strong typing), do not pack arguments into anonymous `ValueTuple` or `Tuple<...>` parameters.
+      Pass explicit parameters or introduce a strongly-typed domain record or value object instead.
+    patterns:
+      - pattern-either:
+          - pattern: "$RET $METHOD(..., $TYPE $PARAM, ...) { ... }"
+          - pattern: "$RET $METHOD(..., $TYPE $PARAM, ...) => $BODY;"
+          - pattern: "$RET $METHOD(..., $TYPE $PARAM, ...);"
+          - pattern: "$RET $METHOD(..., $WRAPPER<$TYPE> $PARAM, ...) { ... }"
+          - pattern: "$RET $METHOD(..., $WRAPPER<$TYPE> $PARAM, ...) => $BODY;"
+          - pattern: "$RET $METHOD(..., $WRAPPER<$TYPE> $PARAM, ...);"
+          - pattern: "$RET $METHOD(..., $WRAPPER<$K, $TYPE> $PARAM, ...) { ... }"
+          - pattern: "$RET $METHOD(..., $WRAPPER<$K, $TYPE> $PARAM, ...) => $BODY;"
+          - pattern: "$RET $METHOD(..., $WRAPPER<$K, $TYPE> $PARAM, ...);"
+          - pattern: "record $NAME(..., $TYPE $PARAM, ...);"
+          - pattern: "record $NAME(..., $TYPE $PARAM, ...) { ... }"
+          - pattern: "record $NAME(..., $WRAPPER<$TYPE> $PARAM, ...);"
+          - pattern: "record $NAME(..., $WRAPPER<$TYPE> $PARAM, ...) { ... }"
+          - pattern: "record struct $NAME(..., $TYPE $PARAM, ...);"
+          - pattern: "record struct $NAME(..., $TYPE $PARAM, ...) { ... }"
+          - pattern: "class $NAME(..., $TYPE $PARAM, ...) { ... }"
+          - pattern: "struct $NAME(..., $TYPE $PARAM, ...) { ... }"
+          - pattern: "delegate $RET $NAME(..., $TYPE $PARAM, ...);"
+          - pattern: |
+              class $C {
+                ...
+                $C(..., $TYPE $PARAM, ...) { ... }
+                ...
+              }
+          - pattern: |
+              class $C {
+                ...
+                $C(..., $TYPE $PARAM, ...) => $BODY;
+                ...
+              }
+          - pattern: |
+              class $C {
+                ...
+                $C(..., $WRAPPER<$TYPE> $PARAM, ...) { ... }
+                ...
+              }
+          - pattern: |
+              struct $C {
+                ...
+                $C(..., $TYPE $PARAM, ...) { ... }
+                ...
+              }
+          - pattern: |
+              struct $C {
+                ...
+                $C(..., $TYPE $PARAM, ...) => $BODY;
+                ...
+              }
+      - pattern-not: "override $RET $METHOD(...) { ... }"
+      - pattern-not: "override $RET $METHOD(...) => $EXPR;"
+      - pattern-not: "override async $RET $METHOD(...) { ... }"
+      - pattern-not: "override async $RET $METHOD(...) => $EXPR;"
+      - metavariable-regex:
+          metavariable: $TYPE
+          regex: '(?s)(?:\([^()]*,[^()]*\)|\b(?:Value)?Tuple<)'
+      - focus-metavariable: $PARAM
+    metadata:
+      category: domain-modeling
+      confidence: HIGH
+      references:
+        - https://github.com/thruput-io/agents/blob/main/RULES.md#strong-typing
+        - https://github.com/thruput-io/agents/blob/main/RULES.md#domain-primitives
